@@ -1,433 +1,216 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Summit Transaction Services</title>
-  <meta name="description" content="Seamless transactions. Stress-free closings. Transaction coordination for real estate professionals." />
-  <style>
-    :root{
-      --bg:#0b0c0f;
-      --ink:#111318;
-      --paper:#ffffff;
-      --muted:#6b7280;
-      --line:rgba(17,19,24,.12);
-      --accent:#8b1d2c; /* deep burgundy */
-      --accent2:#a52a3a;
-      --shadow: 0 14px 40px rgba(0,0,0,.18);
-      --radius: 18px;
-      --max: 1080px;
-    }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Summit Transaction Services</title>
 
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      color:var(--ink);
-      background:
-        radial-gradient(1200px 600px at 20% -10%, rgba(139,29,44,.20), transparent 60%),
-        radial-gradient(900px 520px at 90% 10%, rgba(165,42,58,.14), transparent 55%),
-        linear-gradient(180deg, #0b0c0f 0%, #0f1117 35%, #10131a 100%);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      letter-spacing:.2px;
-    }
+<style>
+:root{
+  --accent:#8b1d2c;
+  --accent2:#a52a3a;
+}
 
-    a{color:inherit}
-    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
-    .glass{
-      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.86));
-      border: 1px solid rgba(255,255,255,.30);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow:hidden;
-    }
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+  background:#0f1117;
+  color:#111;
+}
 
-    /* Top bar */
-    .top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:16px;
-      padding:18px 22px;
-      border-bottom:1px solid rgba(255,255,255,.35);
-      background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.80));
-    }
+.wrap{max-width:1200px;margin:auto;padding:24px}
 
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      min-width: 0;
-    }
+.glass{
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.25);
+}
 
-    .mark{
-      width:40px; height:40px;
-      border-radius: 12px;
-      background:
-        linear-gradient(135deg, rgba(139,29,44,.92), rgba(165,42,58,.78)),
-        radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.35), transparent 60%);
-      box-shadow: 0 10px 26px rgba(139,29,44,.28);
-      display:grid;
-      place-items:center;
-      flex:0 0 auto;
-    }
-    .mark svg{opacity:.96}
+/* HEADER */
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+}
 
-    .brand h1{
-      margin:0;
-      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
-    }
-    .brand small{
-      display:block;
-      margin-top:2px;
-      color: rgba(17,19,24,.62);
-      font-size: 12px;
-      letter-spacing:.08em;
-      text-transform: uppercase;
-    }
+.brand h1{
+  font-family: Georgia, serif;
+  font-size:16px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin:0;
+}
 
-    .top .ctaRow{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-    }
+.btn{
+  padding:12px 20px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+}
 
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      padding: 11px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(17,19,24,.12);
-      background: rgba(255,255,255,.75);
-      text-decoration:none;
-      font-weight: 650;
-      font-size: 13px;
-      transition: transform .08s ease, box-shadow .18s ease, background .18s ease;
-      white-space:nowrap;
-    }
-    .btn:hover{transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,.10); background: rgba(255,255,255,.92);}
-    .btn.primary{
-      border: 1px solid rgba(139,29,44,.40);
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff;
-      box-shadow: 0 14px 34px rgba(139,29,44,.26);
-    }
-    .btn.primary:hover{box-shadow: 0 16px 40px rgba(139,29,44,.30);}
+.btn.primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:white;
+}
 
-    /* Hero */
-    .hero{
-      padding: 56px 22px 28px;
-      text-align:center;
-      position: relative;
-      background:
-        radial-gradient(900px 420px at 50% 0%, rgba(139,29,44,.10), transparent 60%),
-        linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0));
-    }
+/* HERO */
+.hero{
+  background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80');
+  background-size:cover;
+  background-position:center;
+  color:white;
+  text-align:center;
+  padding:120px 30px;
+}
 
-    .kicker{
-      display:inline-block;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(139,29,44,.22);
-      background: rgba(255,255,255,.70);
-      font-size: 12px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: rgba(139,29,44,.92);
-      font-weight: 700;
-    }
+.hero h2{
+  font-family: Georgia, serif;
+  font-size:42px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
 
-    .hero h2{
-      margin: 18px auto 12px;
-      max-width: 900px;
-      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
-      font-weight: 700;
-      font-size: clamp(28px, 4.2vw, 48px);
-      letter-spacing: .10em;
-      text-transform: uppercase;
-      line-height: 1.12;
-    }
+.hero p{
+  max-width:700px;
+  margin:auto;
+  font-size:17px;
+  line-height:1.6;
+  opacity:.9;
+}
 
-    .hero p{
-      margin: 0 auto;
-      max-width: 840px;
-      color: rgba(17,19,24,.70);
-      font-size: 16px;
-      line-height: 1.65;
-    }
+/* SECTIONS */
+.section{padding:60px 40px}
 
-    .heroActions{
-      margin-top: 22px;
-      display:flex;
-      justify-content:center;
-      flex-wrap:wrap;
-      gap:12px;
-    }
+.section h3{
+  font-family: Georgia, serif;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
 
-    /* Sections */
-    .section{
-      padding: 28px 22px;
-      border-top: 1px solid rgba(17,19,24,.08);
-    }
+.grid{
+  display:grid;
+  gap:30px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
 
-    .grid{
-      display:grid;
-      gap: 14px;
-      grid-template-columns: repeat(12, 1fr);
-      align-items: stretch;
-    }
+.card{
+  background:#f9f9f9;
+  padding:30px;
+  border-radius:14px;
+  position:relative;
+  overflow:hidden;
+}
 
-    .card{
-      border: 1px solid rgba(17,19,24,.10);
-      background: rgba(255,255,255,.86);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 26px rgba(0,0,0,.06);
-    }
+.card img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:15px;
+}
 
-    .card h3{
-      margin: 0 0 8px;
-      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      font-size: 14px;
-      color: rgba(17,19,24,.85);
-    }
+/* CONTACT */
+.contact{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:70px 30px;
+}
 
-    .bullets{
-      margin: 0;
-      padding-left: 18px;
-      color: rgba(17,19,24,.72);
-      line-height: 1.75;
-      font-size: 14px;
-    }
-    .bullets li{margin: 6px 0}
+.contact a{color:white;text-decoration:none;font-weight:600}
 
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(17,19,24,.10);
-      background: rgba(255,255,255,.92);
-      margin-top: 10px;
-      color: rgba(17,19,24,.72);
-      font-size: 13px;
-    }
-    .dot{
-      width:10px;height:10px;border-radius:999px;background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(139,29,44,.10);
-      flex:0 0 auto;
-    }
-
-    /* Packages */
-    .package{
-      grid-column: span 4;
-      position:relative;
-      overflow:hidden;
-    }
-    .package:before{
-      content:"";
-      position:absolute;
-      inset:-40px -60px auto auto;
-      width: 160px;
-      height: 160px;
-      background: radial-gradient(circle at 30% 30%, rgba(139,29,44,.22), transparent 62%);
-      transform: rotate(18deg);
-      pointer-events:none;
-    }
-    .package p{
-      margin: 0;
-      color: rgba(17,19,24,.70);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .muted{color: rgba(17,19,24,.62)}
-    .divider{
-      height:1px; background: rgba(17,19,24,.10);
-      margin: 14px 0;
-    }
-
-    /* Contact */
-    .contactGrid .card{grid-column: span 6;}
-    .contactLine{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-top: 10px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(17,19,24,.10);
-      color: rgba(17,19,24,.70);
-      font-size: 14px;
-    }
-    .contactLine a{
-      text-decoration:none;
-      border-bottom: 1px solid rgba(139,29,44,.35);
-      padding-bottom: 1px;
-    }
-
-    footer{
-      color: rgba(255,255,255,.62);
-      text-align:center;
-      padding: 18px 22px 28px;
-      font-size: 12px;
-      letter-spacing: .10em;
-      text-transform: uppercase;
-    }
-
-    /* Responsive */
-    @media (max-width: 980px){
-      .package{grid-column: span 6;}
-      .contactGrid .card{grid-column: span 12;}
-      .top{flex-direction:column; align-items:flex-start}
-      .top .ctaRow{justify-content:flex-start}
-    }
-    @media (max-width: 640px){
-      .package{grid-column: span 12;}
-      .hero{padding-top: 44px;}
-    }
-  </style>
+footer{
+  text-align:center;
+  padding:20px;
+  font-size:12px;
+  color:#aaa;
+}
+</style>
 </head>
 
 <body>
-  <div class="wrap">
-    <div class="glass">
-      <div class="top">
-        <div class="brand">
-          <div class="mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M4 18.5l8-13 8 13H4z" stroke="white" stroke-width="1.8" opacity=".95"/>
-              <path d="M8.5 18.5L12 12.8l3.5 5.7" stroke="white" stroke-width="1.8" opacity=".95"/>
-            </svg>
-          </div>
-          <div>
-            <h1>Summit Transaction Services</h1>
-            <small>Seamless Transactions • Stress-Free Closings</small>
-          </div>
-        </div>
+<div class="wrap">
+<div class="glass">
 
-        <div class="ctaRow">
-          <a class="btn" href="tel:+13214904955">Call: (321) 490-4955</a>
-          <a class="btn primary" href="mailto:admin@summittransaction.com">Contact Us</a>
-        </div>
-      </div>
+<div class="top">
+  <div class="brand">
+    <h1>Summit Transaction Services</h1>
+  </div>
+  <div>
+    <a class="btn primary" href="mailto:admin@summittransaction.com">Contact Us</a>
+  </div>
+</div>
 
-      <div class="hero">
-        <span class="kicker">Transaction Coordination</span>
-        <h2>Seamless Transactions<br/>Stress-Free Closings</h2>
-        <p>
-          Let Summit Transaction Services handle the details, so you can stay focused on your clients
-          and confidently move every file from contract to closing.
-        </p>
+<div class="hero">
+  <h2>Seamless Transactions<br>Stress-Free Closings</h2>
+  <p>
+    Let Summit Transaction Services handle the details, so you can stay focused on your clients
+    and confidently move every file from contract to closing.
+  </p>
+</div>
 
-        <div class="heroActions">
-          <a class="btn primary" href="mailto:admin@summittransaction.com">Email: admin@summittransaction.com</a>
-          <a class="btn" href="tel:+13214904955">Call Now</a>
-        </div>
-      </div>
+<div class="section">
+  <h3>What We Handle</h3>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80">
+      <ul>
+        <li>Contract-to-close coordination</li>
+        <li>Deadline & document management</li>
+        <li>Communication with lenders & title</li>
+        <li>Compliance & file organization</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
-      <div class="section">
-        <div class="grid">
-          <div class="card" style="grid-column: span 12;">
-            <h3>What We Handle</h3>
-            <ul class="bullets">
-              <li>Contract-to-close coordination</li>
-              <li>Deadline and document management</li>
-              <li>Communication with agents, lenders, and title</li>
-              <li>Compliance and file organization</li>
-              <li>Preparation of addenda and required contract revisions</li>
-            </ul>
-            <div class="pill"><span class="dot"></span><span>Fast response times • Clean files • Clear communication</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="grid">
-          <div class="card package">
-            <h3>Purchase Contract to Close</h3>
-            <p>
-              Built for buyer’s agents who want the transaction handled with precision and consistent updates,
-              without chasing paperwork or deadlines.
-            </p>
-            <div class="divider"></div>
-            <p class="muted"><strong>Pricing:</strong> Contact us for details.</p>
-          </div>
-
-          <div class="card package">
-            <h3>Listing to Close Package</h3>
-            <p>
-              Designed for listing agents who want a smooth path from executed agreement through closing,
-              with proactive coordination and clean documentation.
-            </p>
-            <div class="divider"></div>
-            <p class="muted"><strong>Pricing:</strong> Contact us for details.</p>
-          </div>
-
-          <div class="card package">
-            <h3>MLS Entry Only</h3>
-            <p>
-              For agents who want accurate MLS setup and uploads handled professionally,
-              while you manage the rest of the listing process.
-            </p>
-            <div class="divider"></div>
-            <p class="muted"><strong>Pricing:</strong> Contact us for details.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="grid contactGrid">
-          <div class="card">
-            <h3>Contact</h3>
-            <p class="muted" style="margin:0; line-height:1.7;">
-              Ready to simplify your transactions? Contact us to get started.
-            </p>
-            <div class="contactLine">
-              <span><strong>Bri Pinsky</strong></span>
-              <span>
-                <a href="tel:+13214904955">(321) 490-4955</a> •
-                <a href="mailto:admin@summittransaction.com">admin@summittransaction.com</a>
-              </span>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Get Started</h3>
-            <p class="muted" style="margin:0; line-height:1.7;">
-              Send a quick email with the property address and anything else we need to know.
-              We’ll reply with next steps and what we need to take it from there.
-            </p>
-            <div class="heroActions" style="justify-content:flex-start; margin-top:14px;">
-              <a class="btn primary" href="mailto:admin@summittransaction.com">Email to Get Started</a>
-              <a class="btn" href="tel:+13214904955">Call</a>
-            </div>
-          </div>
-        </div>
-      </div>
+<div class="section">
+  <h3>Our Services</h3>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=800&q=80">
+      <h4>Purchase Contract to Close</h4>
+      <p>Full buyer-side coordination with proactive communication and precision handling.</p>
     </div>
 
-    <footer>
-      © <span id="year"></span> Summit Transaction Services • summittransaction.com
-    </footer>
-  </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80">
+      <h4>Listing to Close Package</h4>
+      <p>Smooth, organized listing management from executed agreement through closing.</p>
+    </div>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1554224154-22dec7ec8818?auto=format&fit=crop&w=800&q=80">
+      <h4>MLS Entry Only</h4>
+      <p>Professional MLS input and uploads handled accurately and efficiently.</p>
+    </div>
+  </div>
+</div>
+
+<div class="contact">
+  <h3>Get Started</h3>
+  <p>
+    Send a quick email with the property address and anything else we need to know.
+    We’ll reply with next steps and what we need to take it from there.
+  </p>
+  <p>
+    <a href="mailto:admin@summittransaction.com">admin@summittransaction.com</a><br>
+    <a href="tel:+13214904955">(321) 490-4955</a>
+  </p>
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2026 Summit Transaction Services
+</footer>
+
 </body>
 </html>
